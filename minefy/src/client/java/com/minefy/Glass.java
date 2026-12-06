@@ -13,7 +13,7 @@ public final class Glass {
     int rr = Math.min(r, Math.min(w, h) / 2);
     for (int i = 0; i < h; i++) {
       int n = inset(i, h, rr); float t = i / (float) h;
-      c.fill(x + n, y + i, x + w - n, y + i + 1, argb((int) ((92 - 22 * t) * alpha), 0x464C56));
+      c.fill(x + n, y + i, x + w - n, y + i + 1, argb((int) ((158 - 44 * t) * alpha), 0x383E48));
       if (t < .45f) c.fill(x + n, y + i, x + w - n, y + i + 1, argb((int) ((46 * (1 - t / .45f)) * alpha), 0xFFFFFF));
       int pn = i > 0 ? inset(i - 1, h, rr) : n, nn = i < h - 1 ? inset(i + 1, h, rr) : n, edge = Math.max(1, Math.max(pn - n, nn - n));
       int bc = argb((int) ((i < h / 2 ? 120 : 55) * alpha), 0xFFFFFF);
@@ -28,6 +28,8 @@ public final class Glass {
   public static void prev(DrawContext c, int cx, int cy, int s, int col) { tri(c, cx - s / 2, cy, s / 2, s, false, col); tri(c, cx, cy, s / 2, s, false, col); }
   public static void shuffle(DrawContext c, int cx, int cy, int col) { for (int i = -4; i <= 4; i++) { c.fill(cx + i, cy + i / 2 - 1, cx + i + 1, cy + i / 2, col); c.fill(cx + i, cy - i / 2, cx + i + 1, cy - i / 2 + 1, col); } }
   public static void repeat(DrawContext c, int cx, int cy, int col) { c.fill(cx - 5, cy - 3, cx + 5, cy - 2, col); c.fill(cx - 5, cy + 2, cx + 5, cy + 3, col); c.fill(cx - 5, cy - 3, cx - 4, cy + 3, col); c.fill(cx + 4, cy - 3, cx + 5, cy + 3, col); tri(c, cx + 1, cy - 2, 3, 5, true, col); }
-  public static void note(DrawContext c, int x, int y, int col) { rrect(c, x, y + 6, 5, 4, 2, col); c.fill(x + 4, y, x + 5, y + 8, col); c.fill(x + 5, y, x + 9, y + 2, col); }
+  /** Not 1/8 (10x14 px) dengan kepala, tangkai, dan bendera. */
+  public static void note(DrawContext c, int x, int y, int col) { rrect(c, x, y + 9, 6, 5, 2, col); c.fill(x + 5, y + 1, x + 6, y + 11, col); c.fill(x + 6, y + 1, x + 10, y + 3, col); c.fill(x + 8, y + 3, x + 10, y + 7, col); }
+  public static void magnifier(DrawContext c, int x, int y, int col) { for (int a = 0; a < 360; a += 30) { int px = x + 3 + (int) Math.round(3 * Math.cos(Math.toRadians(a))), py = y + 3 + (int) Math.round(3 * Math.sin(Math.toRadians(a))); c.fill(px, py, px + 1, py + 1, col); } for (int i = 0; i < 3; i++) c.fill(x + 6 + i, y + 6 + i, x + 8 + i, y + 8 + i, col); }
   public static void eq(DrawContext c, int x, int y, boolean on, int col) { long t = System.currentTimeMillis(); for (int i = 0; i < 4; i++) { int hh = on ? 3 + (int) ((Math.sin(t / 160.0 + i * 1.7) + 1) * 4.5) : 3; c.fill(x + i * 3, y + 12 - hh, x + i * 3 + 2, y + 12, col); } }
 }
