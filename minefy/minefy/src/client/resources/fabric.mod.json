@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1, "id": "minefy", "version": "${version}", "name": "MINEFY",
+  "description": "Music player dengan UI Liquid Glass, lirik melayang, dan top bar.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.minefy.MinefyClient"] },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
+}
