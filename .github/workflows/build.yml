@@ -16,7 +16,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,6 +27,36 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.0'
+
+      - name: Fix JAAD Dependency
+        shell: bash
+        run: |
+          set -e
+
+          echo "Searching old JAAD dependency..."
+
+          find . \
+            -type d \( -name .gradle -o -name build -o -name .git \) -prune -o \
+            -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.toml" \) \
+            -print0 |
+          while IFS= read -r -d '' file; do
+            sed -i \
+              's/net\.sourceforge\.jaadec:jaad:0\.8\.+/de.sfuhrm:jaad:0.8.7/g' \
+              "$file"
+          done
+
+          echo "Checking remaining old dependency..."
+
+          if grep -RIn \
+            --include="*.gradle" \
+            --include="*.gradle.kts" \
+            --include="*.toml" \
+            "net.sourceforge.jaadec:jaad" .; then
+            echo "Old JAAD dependency still exists!"
+            exit 1
+          fi
+
+          echo "JAAD dependency fixed."
 
       - name: Build Minefy
         run: gradle build --no-daemon --refresh-dependencies
